@@ -1,0 +1,42 @@
+Algorithm Sentence_Stats
+Variables
+    ch : character
+    nbChar, nbWord, nbVowel : integer
+
+Begin
+    nbChar ← 0
+    nbWord ← 0
+    nbVowel ← 0
+
+    Write("Enter a sentence that ends with a point: ")
+
+    Read(ch)
+
+    // Continue reading until the point is found
+    While (ch <> '.') Do
+        nbChar ← nbChar + 1
+
+        // Count vowels
+        If (ch = 'a' OR ch = 'A' OR
+            ch = 'e' OR ch = 'E' OR
+            ch = 'i' OR ch = 'I' OR
+            ch = 'o' OR ch = 'O' OR
+            ch = 'u' OR ch = 'U') Then
+            nbVowel ← nbVowel + 1
+        EndIf
+
+        // Count words (every space means one word)
+        If (ch = ' ') Then
+            nbWord ← nbWord + 1
+        EndIf
+
+        Read(ch)
+    EndWhile
+
+    // Add 1 to word count for the last word before the period
+    nbWord ← nbWord + 1
+
+    Write("Sentence length (characters): ", nbChar)
+    Write("Number of words: ", nbWord)
+    Write("Number of vowels: ", nbVowel)
+End
